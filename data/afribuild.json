@@ -2,8 +2,8 @@
   "meta": {
     "name": "AfriBuild",
     "ghana_module": "GhaBuild-EF",
-    "version": "0.3.2",
-    "doi": "10.5281/zenodo.24320790",
+    "version": "0.3.3",
+    "doi": "10.5281/zenodo.25766852",
     "date": "2026-11-06",
     "lab": "Net-Zero Carbon Emission Lab (NCEL), KNUST",
     "boundary": "A1-A3 (literature house values labelled A1-A4 where published as cradle-to-site; an imported-clinker Egypt-origin EPD scenario is full A1-A3 including kiln fuel)",
@@ -16,7 +16,7 @@
       "errata_note": "IPCC Oct 2025 errata reported elsewhere as fossil CH4 28.1 and N2O 267; not used in headline factors."
     },
     "licence": "CC BY 4.0 (NCEL-generated public rows). Third-party statistics remain the copyright of their publishers; this catalogue quotes them with citation.",
-    "disclaimer": "Preliminary research output. Proxy, default and regional-proxy rows are flagged (Route X). Empty Ghana factors are explicit gaps, not zeroes; openly-licensed regional proxies are offered separately. Factors carry a lognormal 95% uncertainty interval. Archived on Zenodo as version 0.3.2, doi:10.5281/zenodo.24320790."
+    "disclaimer": "Preliminary research output. Proxy, default and regional-proxy rows are flagged (Route X). Empty Ghana factors are explicit gaps, not zeroes; openly-licensed regional proxies are offered separately. Factors carry a lognormal 95% uncertainty interval. Archived on Zenodo as version 0.3.3, doi:10.5281/zenodo.25766852."
   },
   "plants": [
     {
@@ -443,7 +443,7 @@
       "title": "AfriBuild evidence database: scoping search of embodied-carbon and LCA studies of African construction materials",
       "publisher": "Net-Zero Carbon Emission Lab (NCEL), KNUST",
       "url": "https://afribuild.ncelknust.org/downloads/AfriBuild_evidence_database.csv",
-      "note": "1,953 records from nine semantic-search queries (Consensus), 1,597 after de-duplication, 79 included after rule-based and reviewer screening at title/abstract level."
+      "note": "Structured scoping search of the peer-reviewed literature: 1,953 records from nine semantic-search queries, 1,597 after de-duplication, 79 included after rule-based and reviewer screening at title/abstract level."
     },
     {
       "id": "S46",

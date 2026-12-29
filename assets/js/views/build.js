@@ -1,6 +1,6 @@
 // Carbon estimator: a bill of materials multiplied by the best available factors, with a Monte Carlo interval,
 // the share of the result resting on borrowed values, and the same bill evaluated in every country.
-import { ICON, esc, chem, fmt, TIERS, TIER_HEX, tierTag, $, download, csvRow, ph, sh, ptitle, bars } from "../ui.js";
+import { ICON, esc, chem, fmt, TIERS, TIER_HEX, tierTag, $, download, csvRow, CITE, ph, sh, ptitle, bars } from "../ui.js";
 import { ring } from "../viz.js";
 
 const DRAWS = 4000;
@@ -109,7 +109,7 @@ export default async function build(root, { data, params, sub }) {
   $("#csv", root).onclick = () => {
     const R = compute(iso, true), rows = [["country", "material", "tier", "quantity", "quantity_unit", "factor", "factor_unit", "ci95_low", "ci95_high", "t_co2e", "source"]];
     lines.forEach(l => { const mi = idx[l.code], m = M[mi], r = cell(iso, mi); rows.push([C[iso].name, m.name, TIERS[r[0]], l.q, m.qty_unit, r[1] ?? "no value", m.unit, r[2] ?? "", r[3] ?? "", r[1] == null ? "" : (l.q * r[1] * m.per_qty / 1000).toFixed(3), r[4]]); });
-    rows.push([], ["total_t_co2e", (R.tot / 1000).toFixed(3)], ["ci95_low_t", (R.lo / 1000).toFixed(3)], ["ci95_high_t", (R.hi / 1000).toFixed(3)], ["boundary", "A1-A3; AfriBuild catalogue v0.3.2; preliminary"]);
+    rows.push([], ["total_t_co2e", (R.tot / 1000).toFixed(3)], ["ci95_low_t", (R.lo / 1000).toFixed(3)], ["ci95_high_t", (R.hi / 1000).toFixed(3)], ["boundary", `A1-A3; AfriBuild catalogue v${CITE.version}; preliminary`]);
     download(`AfriBuild_estimate_${iso}.csv`, rows.map(csvRow).join("\n"));
   };
   all();

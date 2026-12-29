@@ -9,7 +9,7 @@
   "file": "AfriBuild_evidence_database.csv",
   "description": "Evidence map: the included studies, coded by country, material and study type",
   "rows": 79,
-  "bytes": 38506
+  "bytes": 36466
  },
  {
   "file": "AfriBuild_fulltext_extraction.csv",
@@ -87,12 +87,12 @@
   "file": "AfriBuild_source_register.csv",
   "description": "Source register",
   "rows": 47,
-  "bytes": 16240
+  "bytes": 16287
  },
  {
   "file": "study.json",
   "description": "The application data bundle (everything the pages read)",
   "rows": null,
-  "bytes": 223073
+  "bytes": 223522
  }
 ]

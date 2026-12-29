@@ -16,7 +16,7 @@ export const pct = (v, d = 0) => fmt(v, d) + "%";
 export const tierTag = (t, name) => `<span class="tier ${t}">${t}${name ? " · " + esc(name) : ""}</span>`;
 export const doi = d => d ? `<a href="https://doi.org/${encodeURI(d)}" target="_blank" rel="noopener">doi:${esc(d)}</a>` : "";
 // A study's DOI link, or its journal record where the study has no working DOI.
-export const studyLink = e => e.doi ? doi(e.doi) : e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Journal record</a>` : "";
+export const studyLink = e => e.doi ? doi(e.doi) : e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Source page</a>` : "";
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -104,17 +104,19 @@ export const RAMPS = {
 };
 export const NODATA = "#474b50";   // cool neutral grey, distinct in hue from every warm scale
 
-// How to cite the published data (Zenodo record 24320790, version 0.3.2).
+// How to cite the published data (Zenodo record 25766852, version 0.3.3).
 export const CITE = {
-  version: "0.3.2", doi: "10.5281/zenodo.24320790", conceptDoi: "10.5281/zenodo.24320789",
+  version: "0.3.3", doi: "10.5281/zenodo.25766852", conceptDoi: "10.5281/zenodo.24320789",
   title: "AfriBuild: Building materials carbon atlas for Africa, catalogue and evidence data",
+  shortTitle: "AfriBuild: Building materials carbon atlas for Africa",
   author: "Sokama-Neuyam, Y. A.", year: 2026,
   publisher: "Net-Zero Carbon Emission Lab (NCEL), Kwame Nkrumah University of Science and Technology (KNUST)",
+  shortPublisher: "Net-Zero Carbon Emission Lab (NCEL), KNUST",
   licence: "https://creativecommons.org/licenses/by/4.0/",
 };
 CITE.url = `https://doi.org/${CITE.doi}`;
 CITE.conceptUrl = `https://doi.org/${CITE.conceptDoi}`;
-CITE.text = `${CITE.author} (${CITE.year}). ${CITE.title} (Version ${CITE.version}) [Data set]. ${CITE.publisher}. ${CITE.url}`;
+CITE.text = `${CITE.author} (${CITE.year}). ${CITE.shortTitle} (v${CITE.version}) [Data set]. ${CITE.shortPublisher}. ${CITE.url}`;
 CITE.bibtex = `@dataset{sokamaneuyam_2026_afribuild,
   author    = {Sokama-Neuyam, Yen Adams},
   title     = {{${CITE.title}}},
