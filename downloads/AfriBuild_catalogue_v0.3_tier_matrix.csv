@@ -215,16 +215,16 @@ LC3 / calcined-clay cement,BIN-LC3,UGA,Uganda,East Africa,T4,502,kg CO2e/t,245.0
 LC3 / calcined-clay cement,BIN-LC3,ZAF,South Africa,Southern Africa,T4,540,kg CO2e/t,263.6,1106.0,S34;S03;S09;S10,literature reduction of 30-40% (midpoint 36.5%) applied to the national CEM I screen,3,1,v0.3
 LC3 / calcined-clay cement,BIN-LC3,ZMB,Zambia,Southern Africa,T4,505,kg CO2e/t,246.5,1035.0,S34;S03;S09;S10,literature reduction of 30-40% (midpoint 36.5%) applied to the national CEM I screen,0,0,v0.3
 LC3 / calcined-clay cement,BIN-LC3,ZWE,Zimbabwe,Southern Africa,T4,521,kg CO2e/t,254.3,1067.0,S34;S03;S09;S10,literature reduction of 30-40% (midpoint 36.5%) applied to the national CEM I screen,0,0,v0.3
-"Concrete, normal strength",CON-RMX,AGO,Angola,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,AGO,Angola,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,BDI,Burundi,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,BEN,Benin,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,BFA,Burkina Faso,West Africa,T1,240,kg CO2e/m3,216.7,265.8,S33,"normal concrete; lean 159, structural 323; full text verified",2,0,v0.3
 "Concrete, normal strength",CON-RMX,BWA,Botswana,Southern Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
-"Concrete, normal strength",CON-RMX,CAF,Central African Republic,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,CAF,Central African Republic,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,CIV,Cote d'Ivoire,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
-"Concrete, normal strength",CON-RMX,CMR,Cameroon,Central Africa,T1,427,kg CO2e/m3,385.6,472.8,S40,"ready-mix, 18 plants; not yet verified",1,0,v0.3
-"Concrete, normal strength",CON-RMX,COD,Democratic Republic of the Congo,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
-"Concrete, normal strength",CON-RMX,COG,Republic of the Congo,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,CMR,Cameroon,Central Africa,T1,427,kg CO2e/m3,385.6,472.8,S40,"ready-mix, 18 plants",1,0,v0.3
+"Concrete, normal strength",CON-RMX,COD,Democratic Republic of the Congo,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
+"Concrete, normal strength",CON-RMX,COG,Republic of the Congo,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,COM,Comoros,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,CPV,Cabo Verde,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,DJI,Djibouti,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
@@ -232,12 +232,12 @@ LC3 / calcined-clay cement,BIN-LC3,ZWE,Zimbabwe,Southern Africa,T4,521,kg CO2e/t
 "Concrete, normal strength",CON-RMX,EGY,Egypt,North Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",1,1,v0.3
 "Concrete, normal strength",CON-RMX,ERI,Eritrea,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,ETH,Ethiopia,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",1,1,v0.3
-"Concrete, normal strength",CON-RMX,GAB,Gabon,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,GAB,Gabon,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,GHA,Ghana,West Africa,T2,399,kg CO2e/m3,321.0,495.9,S47,Ghanaian mix with foreign material factors; 222 with 50% calcined-clay pozzolan,4,1,v0.3
 "Concrete, normal strength",CON-RMX,GIN,Guinea,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,GMB,The Gambia,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,GNB,Guinea-Bissau,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
-"Concrete, normal strength",CON-RMX,GNQ,Equatorial Guinea,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,GNQ,Equatorial Guinea,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,KEN,Kenya,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,LBR,Liberia,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,LBY,Libya,North Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
@@ -258,10 +258,10 @@ LC3 / calcined-clay cement,BIN-LC3,ZWE,Zimbabwe,Southern Africa,T4,521,kg CO2e/t
 "Concrete, normal strength",CON-RMX,SLE,Sierra Leone,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,SOM,Somalia,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,SSD,South Sudan,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
-"Concrete, normal strength",CON-RMX,STP,Sao Tome and Principe,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,STP,Sao Tome and Principe,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,SWZ,Eswatini,Southern Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,SYC,Seychelles,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
-"Concrete, normal strength",CON-RMX,TCD,Chad,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants; not yet verified",0,0,v0.3
+"Concrete, normal strength",CON-RMX,TCD,Chad,Central Africa,T3,427,kg CO2e/m3,282.6,645.2,S40,"proxy from Cameroon; ready-mix, 18 plants",0,0,v0.3
 "Concrete, normal strength",CON-RMX,TGO,Togo,West Africa,T3,240,kg CO2e/m3,158.8,362.6,S33,"proxy from Burkina Faso; normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,TUN,Tunisia,North Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
 "Concrete, normal strength",CON-RMX,TZA,Tanzania,East Africa,T4,240,kg CO2e/m3,117.1,491.7,S33,"proxy from Burkina Faso (other bloc; continental default); normal concrete; lean 159, structural 323; full text verified",0,0,v0.3
@@ -555,7 +555,7 @@ Reinforcing steel bar,MET-REB,DJI,Djibouti,East Africa,T4,1.97,kg CO2e/kg,0.9616
 Reinforcing steel bar,MET-REB,DZA,Algeria,North Africa,T4,1.97,kg CO2e/kg,0.9616,4.036,S32,proxy from Burkina Faso (other bloc; continental default); import-based,0,0,v0.3
 Reinforcing steel bar,MET-REB,EGY,Egypt,North Africa,T4,1.97,kg CO2e/kg,0.9616,4.036,S32,proxy from Burkina Faso (other bloc; continental default); import-based,0,0,v0.3
 Reinforcing steel bar,MET-REB,ERI,Eritrea,East Africa,T4,1.97,kg CO2e/kg,0.9616,4.036,S32,proxy from Burkina Faso (other bloc; continental default); import-based,0,0,v0.3
-Reinforcing steel bar,MET-REB,ETH,Ethiopia,East Africa,T1,0.467,kg CO2e/kg,0.4217,0.5171,S46,"scrap-based rebar, plant inventory; functional unit read as 1 t, to confirm",3,0,v0.3
+Reinforcing steel bar,MET-REB,ETH,Ethiopia,East Africa,T1,0.467,kg CO2e/kg,0.4217,0.5171,S46,"scrap-based rebar, plant inventory; functional unit 1 t",3,0,v0.3
 Reinforcing steel bar,MET-REB,GAB,Gabon,Central Africa,T4,1.97,kg CO2e/kg,0.9616,4.036,S32,proxy from Burkina Faso (other bloc; continental default); import-based,0,0,v0.3
 Reinforcing steel bar,MET-REB,GHA,Ghana,West Africa,T3,1.97,kg CO2e/kg,1.304,2.977,S32,proxy from Burkina Faso; import-based,1,1,v0.3
 Reinforcing steel bar,MET-REB,GIN,Guinea,West Africa,T3,1.97,kg CO2e/kg,1.304,2.977,S32,proxy from Burkina Faso; import-based,0,0,v0.3

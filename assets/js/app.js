@@ -29,7 +29,7 @@ function shell() {
     <a class="by" href="#/about?t=cite" title="Developed by the Net-Zero Carbon Emission Lab (NCEL), KNUST"><span>by</span><b>NCEL</b><span class="dot">·</span><b>KNUST</b></a>
     <button class="kbtn" id="openCmd" aria-label="Search countries, materials and studies">${ICON.search}<span class="lbl">Search</span><kbd>⌘K</kbd></button>
   </div></header>
-  <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="cmdq" placeholder="Search a country, material, study or page" autocomplete="off"><ul id="cmdl" role="listbox"></ul></div></div>`);
+  <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="cmdq" placeholder="Search a country, material, study or page" aria-label="Search a country, material, study or page" autocomplete="off"><ul id="cmdl" role="listbox"></ul></div></div>`);
   document.body.insertAdjacentHTML("beforeend", `<footer><div class="wrap">
     <div class="fcredit"><a class="brand" href="#/">${ICON.logo}<span class="bn"><b>AfriBuild</b><small>Building materials carbon atlas</small></span></a>
       <p>Developed by the <b>Net-Zero Carbon Emission Lab (NCEL)</b>, College of Engineering, Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, Ghana.</p>
@@ -55,14 +55,19 @@ async function route() {
   const sig = h; current = sig;
   const wait = setTimeout(() => { if (current === sig && !main.firstChild) main.innerHTML = `<div class="loader" role="status"><span></span>Loading</div>`; }, 150);
   try {
-    const mod = await import(`./views/${view}.js`);
-    if (current !== sig) return;
-    main.innerHTML = "";
-    const out = await mod.default(main, { data, params, sub: subnav(view), go: p => { location.hash = p; } });
-    if (current !== sig) { if (typeof out === "function") try { out(); } catch (e) { console.error(e); } return; }
-    cleanup = typeof out === "function" ? out : null;
-    countUp(main); reveal(main);
-    const titled = main.querySelector("h1"); document.title = view === "home" ? "AfriBuild · Building materials carbon atlas" : (titled ? titled.textContent.trim().slice(0, 60) + " · " : "") + "AfriBuild";
+    if (!(key in VIEWS)) {   // an unknown address says so instead of showing the home page
+      main.innerHTML = `<div class="wrap page"><div class="panel notfound"><h1>Page not found</h1><p class="muted">There is no page at this address. <a href="#/">Go to the home page</a> or use the search.</p></div></div>`;
+      document.title = "Page not found · AfriBuild";
+    } else {
+      const mod = await import(`./views/${view}.js`);
+      if (current !== sig) return;
+      main.innerHTML = "";
+      const out = await mod.default(main, { data, params, sub: subnav(view), go: p => { location.hash = p; } });
+      if (current !== sig) { if (typeof out === "function") try { out(); } catch (e) { console.error(e); } return; }
+      cleanup = typeof out === "function" ? out : null;
+      countUp(main); reveal(main);
+      const titled = main.querySelector("h1"); document.title = view === "home" ? "AfriBuild · Building materials carbon atlas" : (titled ? titled.textContent.trim().slice(0, 60) + " · " : "") + "AfriBuild";
+    }
   } catch (e) {
     console.error(e);
     if (current !== sig) return;

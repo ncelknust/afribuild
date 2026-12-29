@@ -12,7 +12,7 @@ export default async function ghana(root, { data }) {
 
     <section class="section">${sh({ eyebrow: "Clinker imports", title: "Origin of imported clinker, 2010 to 2024", text: "Select a year or play the sequence. Line width shows tonnes from each origin.",
       right: `<div class="play"><button id="play" aria-label="Play through the years">${ICON.play}</button><span class="yr" id="yr">${y1}</span><input type="range" id="yrs" min="${y0}" max="${y1}" value="${y1}" step="1" aria-label="Year"></div>` })}
-      <div class="grid c2 stretch">
+      <div class="grid c2 stretch clinker">
         <div class="panel" style="display:flex;align-items:center"><div id="arcmap" style="width:100%"></div></div>
         <div class="panel"><div class="label">Clinker imports in the selected year</div><div class="readout" id="ytot"></div><p class="sm muted" id="ynote" style="min-height:22px;margin-top:6px"></p>
           <div id="ybars" style="margin-top:16px"></div><div class="divider"></div><div class="label">All years</div><div id="ycols"></div><div id="ytab"></div>
@@ -41,7 +41,7 @@ export default async function ghana(root, { data }) {
     </div></section>
 
     <section class="section">${sh({ eyebrow: "Facilities", title: "Cement facilities in Ghana", text: "From public company and industry information." })}
-      <div class="grid c4">${A.plants.map(p => `<div class="panel"><span class="tag">${esc(p.type)}</span><h4 style="margin-top:12px">${esc(p.name)}</h4><p class="sm" style="margin-top:6px">${esc(p.public_capacity)}</p><p class="xs muted" style="margin-top:8px">${esc(p.note)} [${esc(p.source)}]</p></div>`).join("")}</div>
+      <div class="grid c4 plants">${A.plants.map(p => `<div class="panel"><span class="tag">${esc(p.type)}</span><h4 style="margin-top:12px">${esc(p.name)}</h4><p class="sm" style="margin-top:6px">${esc(p.public_capacity)}</p><p class="xs muted" style="margin-top:8px">${esc(p.note)} [${esc(p.source)}]</p></div>`).join("")}</div>
       <div class="btns" style="margin-top:32px"><a class="btn" href="#/country/GHA">Ghana country profile</a><a class="btn ghost" href="#/build?iso=GHA">Estimate a building in Ghana</a><a class="btn ghost" href="#/about?t=data">Download the Ghana tables</a></div></section></div>`;
 
   // shipments
@@ -101,7 +101,7 @@ export default async function ghana(root, { data }) {
   // floors by region
   const R = g.regions.slice().sort((a, b) => b.natural_pct - a.natural_pct), F = [["natural_pct", "Earth, sand or dung", "#b0773a"], ["cement_pct", "Cement", "#9aa4aa"], ["ceramic_tile_pct", "Ceramic tile", "#73b9e3"], ["carpet_pct", "Carpet", "#e48aa8"], ["vinyl_pct", "Vinyl", "#7fc49a"]];
   $("#regions", root).innerHTML = bars(R.map(r => ({ label: r.region, value: fmt(+r.natural_pct, 0) + "%", parts: F.map(f => ({ v: +r[f[0]] || 0, color: f[2], tip: `${r.region}: ${f[1]}|${fmt(+r[f[0]] || 0, 1)}% of households` })) })), { lw: 110, vw: 40, max: 100 });
-  $("#rkey", root).innerHTML = F.map(f => `<span><i class="sw" style="background:${f[2]}"></i>${f[1]}</span>`).join("") + `<span class="muted">Figure at right: earth floors</span>`;
+  $("#rkey", root).innerHTML = F.map(f => `<span><i class="sw" style="background:${f[2]}"></i>${f[1]}</span>`).join("") + `<span class="muted">Earth floors are shown separately.</span>`;
 
   // deficit
   const dsel = { a: g.deficit[2].floor_area_m2, w: g.deficit[1].wall_system };

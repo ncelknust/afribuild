@@ -1,5 +1,5 @@
 // Cement explorer: the study's screening equation with adjustable inputs, a breakdown, a sensitivity chart and measured comparators.
-import { esc, fmt, $, $$, rangeFill, ph, ptitle, bars } from "../ui.js";
+import { esc, chem, fmt, $, $$, rangeFill, ph, ptitle, bars } from "../ui.js";
 import { strip } from "../viz.js";
 
 export default async function lab(root, { data, params, sub }) {
@@ -19,13 +19,13 @@ export default async function lab(root, { data, params, sub }) {
         <div class="ctrl"><div class="row"><span>Kiln fuel</span><b id="vf"></b></div><div class="seg full" id="fuel">${Mo.fuels.map(f => `<button data-v="${f.f}" title="${esc(f.name)}">${esc({ "Natural gas": "Gas", "Bituminous coal": "Coal", "Petroleum coke": "Petcoke" }[f.name] || f.name)}</button>`).join("")}</div><div class="src" style="margin-top:8px">${esc(Mo.fuel_source)}</div></div>
         <div class="ctrl"><div class="row"><span>${esc(Mo.q.label)}</span><b id="vq"></b></div><input type="range" id="q" min="${Mo.q.min}" max="${Mo.q.max}" step="0.05" value="${st.q}" aria-label="${esc(Mo.q.label)}"><div class="src">${esc(Mo.q.source)}</div></div>
         <div class="ctrl"><div class="row"><span>${esc(Mo.w.label)}</span><b id="vw"></b></div><input type="range" id="w" min="${Mo.w.min}" max="${Mo.w.max}" step="1" value="${st.w}" aria-label="${esc(Mo.w.label)}"><div class="src">${esc(Mo.w.source)}</div></div>
-        <div class="ctrl"><div class="row"><span>Grid intensity (g CO<sub>2</sub>e/kWh)</span><b id="vg"></b></div><input type="range" id="g" min="0" max="900" step="5" value="${st.g}" aria-label="Grid carbon intensity"><div class="src" id="gsrc"></div></div>
+        <div class="ctrl"><div class="row"><span>Grid intensity (g CO<sub>2</sub>e/kWh)</span><b id="vg"></b></div><input type="range" id="g" min="0" max="900" step="1" value="${st.g}" aria-label="Grid carbon intensity"><div class="src" id="gsrc"></div></div>
         <button class="btn ghost sm" id="reset" style="margin-top:24px;width:100%">Reset to study defaults</button>
       </div>
       <div class="grid">
         <div class="panel">${ptitle({ eyebrow: "Result", title: "Screening emission factor" })}<div class="readout" id="out"></div>
           <div class="meter tall" style="margin:20px 0 14px" id="split"></div><div class="legend sm" id="splitk"></div>
-          <p class="mono muted" style="margin-top:20px">${esc(Mo.equation)}</p></div>
+          <p class="mono muted" style="margin-top:20px">${chem(Mo.equation)}</p></div>
         <div class="panel">${ptitle({ title: "Sensitivity to each input", text: "Change in the factor when each input moves across its full range, with the other inputs held at your settings." })}<div id="tornado"></div></div>
         <div class="panel">${ptitle({ title: "Comparison with measured values", text: "Your setting beside the study's screen for the selected country and the three verified African values for CEM I." })}<div id="cmp"></div><p class="note">${esc(Mo.caveat)}</p></div>
       </div>

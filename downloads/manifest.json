@@ -3,19 +3,19 @@
   "file": "AfriBuild_catalogue_v0.3_tier_matrix.csv",
   "description": "Tiered catalogue: 21 materials in 54 countries, with tier, value, 95% interval and source",
   "rows": 1134,
-  "bytes": 193009
+  "bytes": 192827
  },
  {
   "file": "AfriBuild_evidence_database.csv",
   "description": "Evidence map: the included studies, coded by country, material and study type",
   "rows": 79,
-  "bytes": 38470
+  "bytes": 38506
  },
  {
   "file": "AfriBuild_fulltext_extraction.csv",
   "description": "Values, boundaries and background data read from full texts",
   "rows": 29,
-  "bytes": 8886
+  "bytes": 8883
  },
  {
   "file": "AfriBuild_evidence_matrix.csv",
@@ -81,18 +81,18 @@
   "file": "GhaBuild-EF_factors.csv",
   "description": "Ghana factor table with formulae, pedigree and intervals",
   "rows": 26,
-  "bytes": 23165
+  "bytes": 23147
  },
  {
   "file": "AfriBuild_source_register.csv",
   "description": "Source register",
   "rows": 47,
-  "bytes": 16577
+  "bytes": 16240
  },
  {
   "file": "study.json",
   "description": "The application data bundle (everything the pages read)",
   "rows": null,
-  "bytes": 223200
+  "bytes": 223073
  }
 ]

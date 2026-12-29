@@ -22,8 +22,8 @@ export default async function explore(root, { data, params, sub }) {
   const C = S.countries, tierName = Object.fromEntries(S.tiers.map(t => [t.code, t.name]));
   let L = LAYERS.find(l => l.id === params.layer) || LAYERS[0], sel = C[params.iso] ? params.iso : null;
   root.innerHTML = `<div class="explore">
+    <header class="xhead">${sub}<div class="eyebrow">Explore</div><h1>Explore by country</h1><p class="sub">Choose an indicator, then select a country on the map or from the list. Drag to pan; scroll or use the buttons to zoom.</p></header>
     <aside class="side" aria-label="Map indicators">
-      ${sub}<div class="eyebrow">Explore</div><h1>Explore by country</h1><p class="sub">Choose an indicator, then select a country on the map or from the list. Drag to pan; scroll or use the buttons to zoom.</p>
       <div class="field" style="margin-top:20px"><label for="jump">Go to a country</label>
       <select id="jump"><option value="">Select a country</option>${Object.entries(C).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([i, c]) => `<option value="${i}">${esc(c.name)}</option>`).join("")}</select></div>
       <div class="layers">${LAYERS.map(l => `<button class="layer" data-l="${l.id}" aria-pressed="${l === L}"><span class="ic">${l.ic}</span><span><b>${chem(l.t)}</b><small>${chem(l.d)}</small></span></button>`).join("")}</div>

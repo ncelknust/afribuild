@@ -1,5 +1,5 @@
 // Evidence library: where the studies are, how the literature has grown, and a searchable list of every study.
-import { esc, fmt, doi, BLOCS, BLOC_HEX, CAT, RAMPS, $, ph, sh, ptitle, kpis } from "../ui.js";
+import { esc, fmt, studyLink, BLOCS, BLOC_HEX, CAT, RAMPS, $, ph, sh, ptitle, kpis } from "../ui.js";
 import { columns, tableView } from "../viz.js";
 
 const SHORT = { "Cement and clinker": "Cement", "SCMs, calcined clay, geopolymer": "SCMs, calcined clay", "Concrete and mortar": "Concrete", "Cement blocks (sandcrete, concrete block)": "Cement blocks",
@@ -13,7 +13,7 @@ export default async function evidence(root, { data, params, sub }) {
   const types = N.ev_types.map(t => t[0]);
   let q = params.q || "", bloc = "", type = "", fam = null, iso = C[params.iso] ? params.iso : null, readOnly = false;
   const isos = Object.keys(C).filter(i => C[i].studies > 0).sort((a, b) => C[b].studies - C[a].studies);
-  root.innerHTML = `<div class="wrap page">${ph({ sub, eyebrow: "Methods", title: "Evidence library", lede: `Studies of the embodied carbon of construction materials or buildings in African countries, identified by a systematic search of ${fmt(N.prisma.identified)} records. Each study is coded by country, material and study type.` })}
+  root.innerHTML = `<div class="wrap page">${ph({ sub, eyebrow: "Methods", title: "Evidence library", lede: `Studies of the embodied carbon of construction materials or buildings in African countries, identified by a scoping search of ${fmt(N.prisma.identified)} records. Each study is coded by country, material and study type.` })}
     ${kpis([{ count: N.ev_n, label: "studies included", cls: "a" }, { count: N.ev_countries_with_study, label: "countries with at least one study" }, { v: `${Math.round(100 * N.ev_cells_filled / N.ev_cells_total)}%`, label: "of country and material combinations studied", cls: "b" }, { v: `${N.ft_read}`, label: `studies read in full; ${N.ft_foreign_factors} of these use foreign factors`, cls: "c" }])}
     <section class="section"><div class="grid main-aside start">
       <div class="panel">${ptitle({ title: "Where the studies are", text: "The countries with at least one study, by material family. Select a cell to filter the list below." })}
@@ -51,7 +51,7 @@ export default async function evidence(root, { data, params, sub }) {
     $("#count", root).innerHTML = `Showing <b style="color:var(--ink)">${rows.length}</b> of ${E.length} studies${sel ? ` for <b style="color:var(--accent)">${esc(sel)}</b> <button class="chip" id="clr" style="margin-left:10px;height:28px">Clear selection ×</button>` : ""}`;
     $("#cards", root).innerHTML = rows.length ? rows.map(e => `<article class="study">
       <div class="meta">${e.year || "n.d."} · ${esc(tshort(e.type))}</div><h4>${esc(e.title)}</h4>
-      <div class="meta">${esc(e.authors.length > 110 ? e.authors.slice(0, 108) + "…" : e.authors)}. <i>${esc(e.journal)}</i>. ${doi(e.doi)}</div>
+      <div class="meta">${esc(e.authors.length > 110 ? e.authors.slice(0, 108) + "…" : e.authors)}. <i>${esc(e.journal)}</i>. ${studyLink(e)}</div>
       <div class="chips">${e.countries.map(i => `<a class="tag" href="#/country/${i}">${esc(C[i]?.name || i)}</a>`).join("")}${e.materials.map(m => `<span class="tag">${esc(SHORT[m] || m)}</span>`).join("")}${e.read ? `<span class="tag ok" title="${esc(e.basis)}">read in full</span>` : ""}</div></article>`).join("")
       : `<div class="empty" style="grid-column:1/-1"><strong>No study matches these filters</strong>For a country and material combination this indicates a gap in the evidence.<div class="btns"><a class="btn sm" href="#/contribute${iso ? "?iso=" + iso : ""}">Suggest a study</a></div></div>`;
     const c = $("#clr", root); if (c) c.onclick = () => { iso = null; fam = null; drawHeat(); list(); };

@@ -10,14 +10,24 @@ const CEMENTS = ["BIN-CEM-I", "BIN-CEM-II", "BIN-LC3"];
 // an arbitrary worked example that shows how the estimator works; not a typology and not a typical dwelling
 const EXAMPLE = [["BIN-CEM-II", 6], ["CON-RMX", 8], ["MAS-SCB", 30], ["MET-REB", 0.6], ["MET-CGI", 0.5], ["BIO-SAW", 1.2], ["AGG-CRU", 25], ["FIN-PNT", 0.1]];
 const tcol = t => t === "T4" ? "#9a8670" : TIER_HEX[t];
+// One rule for every quantity, typed or read from the address: a finite number from 0 to MAXQ (tonnes or cubic metres).
+const MAXQ = 1e6;
+const qty = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.min(n, MAXQ) : 0; };
 
 export default async function build(root, { data, params, sub }) {
   const S = await data.study(), C = S.countries, M = S.materials, idx = Object.fromEntries(M.map((m, i) => [m.code, i]));
   const tierName = Object.fromEntries(S.tiers.map(t => [t.code, t.name]));
   const usable = M.filter(m => !m.process_only);
   let iso = C[params.iso] ? params.iso : "GHA";
-  let lines = params.b ? params.b.split(",").map(s => s.split(":")).filter(([c]) => idx[c] != null).map(([c, q]) => ({ code: c, q: +q || 0 })) : [];
-  if (params.add && idx[params.add] != null && !lines.some(l => l.code === params.add)) lines.push({ code: params.add, q: 1 });
+  // Only materials offered in the palette are accepted from the address; a repeated code is merged into one line.
+  const offered = new Set(usable.map(m => m.code));
+  let lines = [];
+  for (const [c, q] of (params.b || "").split(",").map(s => s.split(":"))) {
+    if (!offered.has(c)) continue;
+    const l = lines.find(x => x.code === c);
+    if (l) l.q = qty(l.q + qty(q)); else lines.push({ code: c, q: qty(q) });
+  }
+  if (offered.has(params.add) && !lines.some(l => l.code === params.add)) lines.push({ code: params.add, q: 1 });
 
   root.innerHTML = `<div class="wrap page">${ph({ sub, eyebrow: "Tools", title: "Embodied carbon estimator", lede: "Enter the materials and quantities of a building or building element. Each quantity is multiplied by the best available emission factor for the selected country, and each factor's uncertainty is carried into the result." })}
     <div class="grid main-aside start">
@@ -64,7 +74,7 @@ export default async function build(root, { data, params, sub }) {
   function result() {
     const R = compute(iso, true);
     $("#tot", root).innerHTML = `${fmt(R.tot / 1000, 2)}<small>t CO<sub>2</sub>e</small>`;
-    $("#ci", root).innerHTML = R.items.length ? `95% interval ${fmt(R.lo / 1000, 2)} to ${fmt(R.hi / 1000, 2)} t (${DRAWS.toLocaleString("en-GB")} Monte Carlo draws)` : "Add materials to see a result.";
+    $("#ci", root).innerHTML = R.items.length ? `95% interval ${fmt(R.lo / 1000, 2)} to ${fmt(R.hi / 1000, 2)} t (${DRAWS.toLocaleString("en-GB")} Monte Carlo draws)` : R.gaps.length ? "None of the listed materials has a factor for this country." : "Add materials to see a result.";
     const parts = ["T1", "T2", "T3", "T4"].map(t => ({ label: `${t} ${tierName[t]}`, v: R.by[t], color: tcol(t) }));
     ring($("#ring", root), { parts, center: R.tot ? fmt(100 * R.by.T1 / R.tot, 0) + "%" : "0%", sub: "national data", size: 140 });
     const borrowed = R.tot ? 100 * (R.by.T3 + R.by.T4) / R.tot : 0;
@@ -89,7 +99,7 @@ export default async function build(root, { data, params, sub }) {
   const all = () => { palette(); bom(); result(); };
   function example() { lines = EXAMPLE.map(([c, q]) => ({ code: c, q })); all(); }
   $("#pal", root).addEventListener("click", e => { const b = e.target.closest(".mat"); if (!b || b.disabled) return; lines.push({ code: b.dataset.c, q: 1 }); all(); setTimeout(() => $(`.line[data-k="${lines.length - 1}"] input`, root)?.select(), 50); });
-  $("#bom", root).addEventListener("input", e => { const ln = e.target.closest(".line"); if (!ln || e.target.type !== "number") return; const l = lines[+ln.dataset.k]; l.q = Math.max(0, +e.target.value || 0);
+  $("#bom", root).addEventListener("input", e => { const ln = e.target.closest(".line"); if (!ln || e.target.type !== "number") return; const l = lines[+ln.dataset.k]; l.q = qty(e.target.value);
     const mi = idx[l.code], r = cell(iso, mi); ln.querySelector(".co").innerHTML = r[1] == null ? '<span class="tier T0">not counted</span>' : fmt(l.q * r[1] * M[mi].per_qty / 1000, 2) + ' <span class="xs muted">t</span>'; result(); });
   $("#bom", root).addEventListener("change", e => { if (!e.target.classList.contains("swap")) return; const k = +e.target.closest(".line").dataset.k; if (lines.some((l, j) => j !== k && l.code === e.target.value)) { e.target.value = lines[k].code; return; } lines[k].code = e.target.value; all(); });
   $("#bom", root).addEventListener("click", e => { if (!e.target.closest(".x")) return; lines.splice(+e.target.closest(".line").dataset.k, 1); all(); });

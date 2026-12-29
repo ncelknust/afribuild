@@ -7,7 +7,9 @@ export const AFRICA = [-190, -390, 730, 750];   // x, y, w, h
 function animateViewBox(svg, from, to, ms = 700, done) {
   const t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
   const step = t => {
-    const k = Math.min(1, (t - t0) / ms), e = ease(k), v = from.map((a, i) => a + (to[i] - a) * e);
+    // the first frame can carry a time stamp earlier than t0; keep k in [0, 1] and the width and height positive
+    const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = ease(k), v = from.map((a, i) => a + (to[i] - a) * e);
+    v[2] = Math.max(v[2], 1e-3); v[3] = Math.max(v[3], 1e-3);
     svg.setAttribute("viewBox", v.join(" ")); if (k < 1) requestAnimationFrame(step); else done && done();
   };
   requestAnimationFrame(step);

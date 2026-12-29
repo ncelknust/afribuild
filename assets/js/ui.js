@@ -15,6 +15,8 @@ export function fmt(v, d) {
 export const pct = (v, d = 0) => fmt(v, d) + "%";
 export const tierTag = (t, name) => `<span class="tier ${t}">${t}${name ? " · " + esc(name) : ""}</span>`;
 export const doi = d => d ? `<a href="https://doi.org/${encodeURI(d)}" target="_blank" rel="noopener">doi:${esc(d)}</a>` : "";
+// A study's DOI link, or its journal record where the study has no working DOI.
+export const studyLink = e => e.doi ? doi(e.doi) : e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Journal record</a>` : "";
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

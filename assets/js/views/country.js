@@ -1,6 +1,6 @@
 // Country profiles: an index of 54 countries, and one profile per country.
 import { silhouette } from "../map.js";
-import { ICON, esc, chem, fmt, TIERS, TIER_HEX, tierTag, doi, BLOCS, BLOC_HEX, $, $$, ph, sh, ptitle, kpis } from "../ui.js";
+import { ICON, esc, chem, fmt, TIERS, TIER_HEX, tierTag, doi, studyLink, BLOCS, BLOC_HEX, $, $$, ph, sh, ptitle, kpis } from "../ui.js";
 import { radar } from "../viz.js";
 
 const SHORT = n => n.replace(" (process only)", "").replace(" (sandcrete/concrete)", "").replace(" (unstabilised earth)", "").replace(" / calcined-clay cement", "").replace(", normal strength", "");
@@ -75,7 +75,7 @@ async function profile(root, { data, params, sub }, S) {
     ${ft.length ? `<section class="section">${sh({ eyebrow: "Full-text extraction", title: "Values read from published studies" })}<div class="panel scroll" style="padding:8px 12px"><table><thead><tr><th>Study</th><th>Material or object</th><th class="r">Value</th><th>Unit</th><th>Basis</th><th>Use</th></tr></thead><tbody>${ft.map(r => `<tr><td>${esc(r.study)} (${esc(r.year)})</td><td>${esc(r.material_or_object)}</td><td class="r">${esc(r.value)}</td><td>${chem(r.unit)}</td><td class="muted">${esc(r.basis_class)}</td><td>${r.used_in_catalogue ? tierTag(r.used_in_catalogue) : '<span class="muted">not used</span>'}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
 
     <section class="section">${sh({ eyebrow: "Evidence", title: studies.length ? `${studies.length} ${studies.length === 1 ? "study" : "studies"}` : "No study found", right: studies.length ? `<a class="sm" href="#/evidence?iso=${iso}">Open in the evidence library →</a>` : "" })}
-      ${studies.length ? `<div class="studies">${studies.map(e => `<article class="study"><div class="meta">${e.year || ""} · ${esc(e.type)}</div><h4>${esc(e.title)}</h4><div class="meta">${esc(e.authors)}. <i>${esc(e.journal)}</i>. ${doi(e.doi)}</div><div class="chips">${e.materials.map(m => `<span class="tag">${esc(m)}</span>`).join("")}${e.read ? `<span class="tag ok">full text read</span>` : ""}</div></article>`).join("")}</div>`
+      ${studies.length ? `<div class="studies">${studies.map(e => `<article class="study"><div class="meta">${e.year || ""} · ${esc(e.type)}</div><h4>${esc(e.title)}</h4><div class="meta">${esc(e.authors)}. <i>${esc(e.journal)}</i>. ${studyLink(e)}</div><div class="chips">${e.materials.map(m => `<span class="tag">${esc(m)}</span>`).join("")}${e.read ? `<span class="tag ok">full text read</span>` : ""}</div></article>`).join("")}</div>`
         : `<div class="empty"><strong>No embodied-carbon study of ${esc(c.name)}'s construction materials was found</strong>All values above are therefore taken from other countries or defaults, or are missing. The search covered ${fmt(N.prisma.identified)} records, mainly in English, so studies in other languages or unindexed reports may exist.<div class="btns"><a class="btn sm" href="#/contribute?iso=${iso}">Suggest a study</a></div></div>`}
     </section></div>`;
 
